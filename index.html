@@ -345,63 +345,138 @@
         <div class="space-y-2.5">
           <div class="flex items-center justify-between">
             <label class="block text-xs font-extrabold uppercase tracking-wider text-zinc-700">
-              2. İşlemi Seç ve WhatsApp Grubuna Bildir
+              2. Yapılacak İşlemi Seçin
             </label>
           </div>
 
           <div class="grid grid-cols-1 gap-2.5">
             <button
               type="button"
-              onclick="executeTerminalAction('kullanimda')"
-              class="w-full py-4 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white shadow-sm transition cursor-pointer flex items-center justify-between"
+              id="btn-act-kullanimda"
+              onclick="selectActionType('kullanimda')"
+              class="w-full py-3.5 px-4 rounded-2xl border-2 border-emerald-500 bg-emerald-50 text-emerald-950 shadow-xs transition cursor-pointer flex items-center justify-between"
             >
               <div class="flex items-center gap-3">
                 <span class="text-2xl">📲</span>
                 <div class="text-left">
                   <div class="text-sm sm:text-base font-extrabold">Kullanıma Aldım</div>
-                  <div class="text-[11px] text-emerald-100">Zimmetime alıyorum • WhatsApp grubuna bildir</div>
+                  <div class="text-[11px] text-emerald-700 font-semibold">Zimmetime alıyorum • Anlık WhatsApp bildirimi</div>
                 </div>
               </div>
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-emerald-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-              </svg>
+              <span id="check-act-kullanimda" class="w-6 h-6 rounded-full bg-emerald-600 text-white flex items-center justify-center text-xs font-extrabold">✓</span>
             </button>
 
             <button
               type="button"
-              onclick="executeTerminalAction('molada')"
-              class="w-full py-4 px-4 rounded-2xl bg-amber-500 hover:bg-amber-600 active:scale-[0.99] text-white shadow-sm transition cursor-pointer flex items-center justify-between"
+              id="btn-act-molada"
+              onclick="selectActionType('molada')"
+              class="w-full py-3.5 px-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-amber-300 text-zinc-800 transition cursor-pointer flex items-center justify-between"
             >
               <div class="flex items-center gap-3">
                 <span class="text-2xl">☕</span>
                 <div class="text-left">
                   <div class="text-sm sm:text-base font-extrabold">Moladayım</div>
-                  <div class="text-[11px] text-amber-100">Cihaz molada bekliyor • WhatsApp grubuna bildir</div>
+                  <div class="text-[11px] text-zinc-500">Cihaz molada bekliyor • Anlık WhatsApp bildirimi</div>
                 </div>
               </div>
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-amber-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-              </svg>
+              <span id="check-act-molada" class="hidden w-6 h-6 rounded-full bg-amber-500 text-white items-center justify-center text-xs font-extrabold">✓</span>
             </button>
 
             <button
               type="button"
-              onclick="executeTerminalAction('sarjda')"
-              class="w-full py-4 px-4 rounded-2xl bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white shadow-sm transition cursor-pointer flex items-center justify-between"
+              id="btn-act-sarjda"
+              onclick="selectActionType('sarjda')"
+              class="w-full py-3.5 px-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-blue-300 text-zinc-800 transition cursor-pointer flex items-center justify-between"
             >
               <div class="flex items-center gap-3">
                 <span class="text-2xl">🔌</span>
                 <div class="text-left">
-                  <div class="text-sm sm:text-base font-extrabold">Şarja Taktım</div>
-                  <div class="text-[11px] text-blue-100">İşim bitti, şarj istasyonunda • WhatsApp grubuna bildir</div>
+                  <div class="text-sm sm:text-base font-extrabold">Vardiya Çıkışı / Şarja Bıraktım</div>
+                  <div class="text-[11px] text-zinc-500">Bırakılan yer + Fotoğraf çekip WhatsApp grubuna at</div>
                 </div>
               </div>
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-blue-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-              </svg>
+              <span id="check-act-sarjda" class="hidden w-6 h-6 rounded-full bg-blue-600 text-white items-center justify-center text-xs font-extrabold">✓</span>
             </button>
           </div>
         </div>
+
+        <!-- VARDİYA ÇIKIŞI ÖZEL ALANI: BIRAKILAN YER & FOTOĞRAF ÇEKİMİ -->
+        <div id="shift-end-dropoff-box" class="hidden bg-blue-50/80 border-2 border-blue-200 rounded-2xl p-4 space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-blue-900 flex items-center gap-1.5">
+              <span>📸</span>
+              <span>Vardiya Çıkışı Teslim Kanıtı (Zorunlu)</span>
+            </span>
+            <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-blue-600 text-white">Fotoğraflı</span>
+          </div>
+
+          <!-- Bırakılan Yer Hızlı Seçim -->
+          <div class="space-y-1.5">
+            <label class="block text-xs font-bold text-blue-950">Bırakılan Yer:</label>
+            <div class="flex flex-wrap gap-1.5" id="dropoff-location-pills">
+              <button type="button" onclick="selectDropoffLocation('Şarj Standı')" data-loc="Şarj Standı" class="loc-pill px-3 py-1.5 rounded-xl text-xs font-extrabold bg-blue-600 text-white border border-blue-600 cursor-pointer">🔌 Şarj Standı</button>
+              <button type="button" onclick="selectDropoffLocation('Kasa')" data-loc="Kasa" class="loc-pill px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-zinc-700 border border-slate-200 hover:border-blue-300 cursor-pointer">🧾 Kasa</button>
+              <button type="button" onclick="selectDropoffLocation('Depo')" data-loc="Depo" class="loc-pill px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-zinc-700 border border-slate-200 hover:border-blue-300 cursor-pointer">📦 Depo</button>
+              <button type="button" onclick="selectDropoffLocation('Yönetici Masası')" data-loc="Yönetici Masası" class="loc-pill px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-zinc-700 border border-slate-200 hover:border-blue-300 cursor-pointer">🖥️ Yönetici Masası</button>
+              <button type="button" onclick="selectDropoffLocation('Diğer')" data-loc="Diğer" class="loc-pill px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-zinc-700 border border-slate-200 hover:border-blue-300 cursor-pointer">📍 Diğer</button>
+            </div>
+          </div>
+
+          <!-- Gizli Kamera Input (Arka Kamerayı Doğrudan Açar) -->
+          <input
+            type="file"
+            id="dropoff-camera-input"
+            accept="image/*"
+            capture="environment"
+            onchange="handleDropoffPhotoChange(event)"
+            class="hidden"
+          />
+
+          <!-- Fotoğraf Çek Butonu (Henüz Çekilmediyse) -->
+          <div id="dropoff-photo-trigger-area">
+            <button
+              type="button"
+              onclick="triggerDropoffCamera()"
+              class="w-full py-3.5 px-4 rounded-2xl bg-white hover:bg-blue-50 border-2 border-dashed border-blue-400 text-blue-800 font-extrabold text-xs sm:text-sm transition cursor-pointer flex items-center justify-center gap-2"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+              <span>Bırakılan Yerin Fotoğrafını Çek</span>
+            </button>
+          </div>
+
+          <!-- Çekilen Fotoğraf Canlı Önizleme Kutusu -->
+          <div id="dropoff-photo-preview-area" class="hidden space-y-2">
+            <div class="relative rounded-2xl overflow-hidden border-2 border-blue-400 bg-zinc-900">
+              <img id="dropoff-photo-img" src="" alt="Bırakılan yer fotoğrafı" class="w-full max-h-56 object-contain mx-auto" />
+              <span class="absolute top-2 left-2 text-[10px] font-extrabold px-2 py-1 rounded-lg bg-emerald-600 text-white shadow-sm">
+                ✓ Fotoğraf Hazır
+              </span>
+            </div>
+            <button
+              type="button"
+              onclick="triggerDropoffCamera()"
+              class="w-full py-2.5 px-3 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-zinc-800 text-xs font-extrabold cursor-pointer flex items-center justify-center gap-1.5"
+            >
+              <span>🔄</span>
+              <span>Fotoğrafı Tekrar Çek</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ANA ONAY VE WHATSAPP GÖNDERİM BUTONU -->
+        <button
+          type="button"
+          onclick="submitSelectedAction()"
+          class="w-full py-4 px-5 rounded-2xl bg-[#FA0050] hover:bg-[#D60044] active:scale-[0.99] text-white font-extrabold text-sm sm:text-base shadow-lg transition cursor-pointer flex items-center justify-center gap-2.5"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564c.173.087.289.129.332.202.043.073.043.423-.101.827z"/>
+          </svg>
+          <span>İşlemi Onayla ve WhatsApp Grubuna Gönder</span>
+        </button>
       </div>
     </section>
 
@@ -704,19 +779,23 @@
       <!-- Gönderilecek Mesaj Önizlemesi -->
       <pre id="wa-preview-box" class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 text-xs font-sans text-zinc-800 whitespace-pre-wrap leading-relaxed"></pre>
 
+      <!-- Vardiya Çıkışı Fotoğrafı Varsa Modalda Göster -->
+      <div id="wa-modal-photo-box" class="hidden rounded-2xl overflow-hidden border border-slate-200 bg-zinc-900">
+        <img id="wa-modal-photo-img" src="" alt="Teslim fotoğrafı" class="w-full max-h-40 object-contain mx-auto" />
+      </div>
+
       <div class="space-y-2">
-        <a
+        <button
           id="wa-direct-btn"
-          href="#"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="w-full py-3.5 px-4 rounded-2xl bg-[#25D366] hover:bg-[#1EBE5D] text-white font-extrabold text-sm shadow-md transition flex items-center justify-center gap-2"
+          type="button"
+          onclick="shareCurrentResultToWhatsApp()"
+          class="w-full py-3.5 px-4 rounded-2xl bg-[#25D366] hover:bg-[#1EBE5D] text-white font-extrabold text-sm shadow-md transition flex items-center justify-center gap-2 cursor-pointer"
         >
           <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
             <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564c.173.087.289.129.332.202.043.073.043.423-.101.827z"/>
           </svg>
-          <span>WhatsApp Grubuna Gönder</span>
-        </a>
+          <span id="wa-direct-btn-label">WhatsApp Grubuna Gönder</span>
+        </button>
 
         <div class="grid grid-cols-2 gap-2">
           <button
@@ -734,6 +813,24 @@
             Tamam / Kapat
           </button>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 3: TAM BOY FOTOĞRAF İNCELEME (LIGHTBOX) ==================== -->
+  <div id="photo-lightbox-modal" onclick="closePhotoLightbox()" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-xs p-4 no-print">
+    <div onclick="event.stopPropagation()" class="bg-white rounded-3xl w-full max-w-lg overflow-hidden shadow-2xl">
+      <div class="px-4 py-3 border-b border-slate-200 flex items-center justify-between">
+        <div>
+          <h4 id="lightbox-title" class="text-sm font-extrabold text-zinc-900">Vardiya Çıkışı Fotoğrafı</h4>
+          <p id="lightbox-subtitle" class="text-[11px] text-zinc-500">Bırakılan yer kanıtı</p>
+        </div>
+        <button onclick="closePhotoLightbox()" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-zinc-700 font-bold cursor-pointer">
+          ✕
+        </button>
+      </div>
+      <div class="bg-zinc-950 p-2 flex items-center justify-center">
+        <img id="lightbox-img" src="" alt="Bırakılan yer tam boy" class="max-h-[70vh] w-auto object-contain rounded-xl" />
       </div>
     </div>
   </div>
@@ -872,7 +969,12 @@
       adminSubTab: 'fleet',
       selectedTerminalId: null,
       selectedCondition: 'saglam',
+      selectedActionType: 'kullanimda',
+      dropoffLocation: 'Şarj Standı',
+      dropoffPhotoBase64: '',
+      dropoffPhotoFile: null,
       lastWhatsAppMessage: '',
+      lastWhatsAppPhotoFile: null,
       html5QrScanner: null,
       pendingUrlTarget: null
     };
@@ -1203,6 +1305,10 @@
       selectCondition(term.condition === 'hasarli' ? 'hasarli' : 'saglam');
       document.getElementById('damage-note-input').value = term.damageNote || '';
 
+      // Vardiya çıkışı fotoğraf/konum alanını sıfırla ve varsayılan aksiyonu seç
+      resetDropoffPhotoState();
+      selectActionType('kullanimda');
+
       switchBottomTab('action');
       renderActionTab();
 
@@ -1217,6 +1323,7 @@
       appState.selectedTerminalId = null;
       document.getElementById('short-code-input').value = '';
       document.getElementById('terminal-action-card').classList.add('hidden');
+      resetDropoffPhotoState();
       renderActionTab();
     }
 
@@ -1290,11 +1397,318 @@
       document.getElementById('damage-note-input').value = text;
     }
 
+    // ==================== İŞLEM TÜRÜ & VARDİYA ÇIKIŞI FOTOĞRAF MANTIĞI ====================
+    function selectActionType(actionType) {
+      appState.selectedActionType = actionType;
+
+      const styles = {
+        kullanimda: {
+          active: 'w-full py-3.5 px-4 rounded-2xl border-2 border-emerald-500 bg-emerald-50 text-emerald-950 shadow-xs transition cursor-pointer flex items-center justify-between',
+          inactive: 'w-full py-3.5 px-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-emerald-300 text-zinc-800 transition cursor-pointer flex items-center justify-between'
+        },
+        molada: {
+          active: 'w-full py-3.5 px-4 rounded-2xl border-2 border-amber-500 bg-amber-50 text-amber-950 shadow-xs transition cursor-pointer flex items-center justify-between',
+          inactive: 'w-full py-3.5 px-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-amber-300 text-zinc-800 transition cursor-pointer flex items-center justify-between'
+        },
+        sarjda: {
+          active: 'w-full py-3.5 px-4 rounded-2xl border-2 border-blue-600 bg-blue-50 text-blue-950 shadow-xs transition cursor-pointer flex items-center justify-between',
+          inactive: 'w-full py-3.5 px-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-blue-300 text-zinc-800 transition cursor-pointer flex items-center justify-between'
+        }
+      };
+
+      ['kullanimda', 'molada', 'sarjda'].forEach(type => {
+        const btn = document.getElementById(`btn-act-${type}`);
+        const chk = document.getElementById(`check-act-${type}`);
+        if (type === actionType) {
+          btn.className = styles[type].active;
+          chk.classList.remove('hidden');
+          chk.classList.add('flex');
+        } else {
+          btn.className = styles[type].inactive;
+          chk.classList.add('hidden');
+          chk.classList.remove('flex');
+        }
+      });
+
+      // Vardiya Çıkışı seçildiyse Bırakılan Yer + Kamera kutusunu aç
+      const dropoffBox = document.getElementById('shift-end-dropoff-box');
+      if (actionType === 'sarjda') {
+        dropoffBox.classList.remove('hidden');
+      } else {
+        dropoffBox.classList.add('hidden');
+      }
+    }
+
+    function selectDropoffLocation(loc) {
+      appState.dropoffLocation = loc;
+      document.querySelectorAll('#dropoff-location-pills .loc-pill').forEach(btn => {
+        if (btn.getAttribute('data-loc') === loc) {
+          btn.className = 'loc-pill px-3 py-1.5 rounded-xl text-xs font-extrabold bg-blue-600 text-white border border-blue-600 cursor-pointer';
+        } else {
+          btn.className = 'loc-pill px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-zinc-700 border border-slate-200 hover:border-blue-300 cursor-pointer';
+        }
+      });
+    }
+
+    function triggerDropoffCamera() {
+      const input = document.getElementById('dropoff-camera-input');
+      input.value = '';
+      input.click();
+    }
+
+    function resetDropoffPhotoState() {
+      appState.dropoffPhotoBase64 = '';
+      appState.dropoffPhotoFile = null;
+      selectDropoffLocation('Şarj Standı');
+      const trig = document.getElementById('dropoff-photo-trigger-area');
+      const prev = document.getElementById('dropoff-photo-preview-area');
+      const img = document.getElementById('dropoff-photo-img');
+      if (trig) trig.classList.remove('hidden');
+      if (prev) prev.classList.add('hidden');
+      if (img) img.src = '';
+    }
+
+    function handleDropoffPhotoChange(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const img = new Image();
+        img.onload = function () {
+          // Offscreen canvas ile görseli sıkıştır (max genişlik 800px, JPEG 0.72 kalite)
+          const maxW = 800;
+          let targetW = img.width;
+          let targetH = img.height;
+          if (targetW > maxW) {
+            targetH = Math.round((targetH * maxW) / targetW);
+            targetW = maxW;
+          }
+
+          const canvas = document.createElement('canvas');
+          canvas.width = targetW;
+          canvas.height = targetH;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, targetW, targetH);
+
+          const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.72);
+          appState.dropoffPhotoBase64 = compressedDataUrl;
+
+          canvas.toBlob((blob) => {
+            if (blob) {
+              const fileName = `zebra-${appState.selectedTerminalId || 'teslim'}-${Date.now()}.jpg`;
+              appState.dropoffPhotoFile = new File([blob], fileName, { type: 'image/jpeg' });
+            }
+          }, 'image/jpeg', 0.78);
+
+          document.getElementById('dropoff-photo-img').src = compressedDataUrl;
+          document.getElementById('dropoff-photo-trigger-area').classList.add('hidden');
+          document.getElementById('dropoff-photo-preview-area').classList.remove('hidden');
+          showToast('Bırakılan yer fotoğrafı eklendi!', 'success');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function submitSelectedAction() {
+      executeTerminalAction(appState.selectedActionType);
+    }
+
     function executeTerminalAction(newStatus) {
       if (!appState.currentUser) {
         showToast('Lütfen önce e-posta ile giriş yapın.', 'error');
         return;
       }
+      const term = appState.terminals[appState.selectedTerminalId];
+      if (!term) {
+        showToast('Lütfen bir Zebra terminali seçin.', 'error');
+        return;
+      }
+
+      // Vardiya çıkışı / şarja bırakma işleminde fotoğraf zorunlu
+      if (newStatus === 'sarjda' && !appState.dropoffPhotoBase64) {
+        showToast('Vardiya çıkışında bırakılan yerin fotoğrafını çekmelisiniz!', 'error');
+        const box = document.getElementById('shift-end-dropoff-box');
+        if (box) box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+
+      const condition = appState.selectedCondition;
+      const damageNote = condition === 'hasarli'
+        ? (document.getElementById('damage-note-input').value.trim() || 'Hasarlı / Arızalı bildirildi')
+        : '';
+
+      const dropoffLocation = newStatus === 'sarjda' ? appState.dropoffLocation : '';
+      const dropoffPhoto = newStatus === 'sarjda' ? appState.dropoffPhotoBase64 : '';
+
+      const now = Date.now();
+      const updatedTerm = {
+        ...term,
+        status: newStatus,
+        holderName: appState.currentUser.name,
+        holderEmail: appState.currentUser.email,
+        condition: condition,
+        damageNote: damageNote,
+        dropoffLocation: dropoffLocation,
+        dropoffPhoto: dropoffPhoto,
+        updatedAt: now
+      };
+
+      const logEntry = {
+        terminalId: term.id,
+        terminalName: term.name,
+        shortCode: term.shortCode,
+        serial: term.serial,
+        status: newStatus,
+        condition: condition,
+        damageNote: damageNote,
+        dropoffLocation: dropoffLocation,
+        dropoffPhoto: dropoffPhoto,
+        userName: appState.currentUser.name,
+        userEmail: appState.currentUser.email,
+        timestamp: now
+      };
+
+      // Durumu güncelle (Firebase + Yerel Yedek)
+      appState.terminals[term.id] = updatedTerm;
+      appState.logs.unshift({ logId: 'local_' + now, ...logEntry });
+      saveToLocalBackup();
+
+      if (appState.db) {
+        appState.db.ref(`balcova_zebra_system/terminals/${term.id}`).set(updatedTerm).catch(handleFirebaseError);
+        appState.db.ref('balcova_zebra_system/logs').push(logEntry).catch(handleFirebaseError);
+      }
+
+      renderAllViews();
+
+      // WhatsApp Mesajını Oluştur
+      const statusTextMap = {
+        kullanimda: 'Kullanıma Alındı',
+        molada: 'Molada',
+        sarjda: 'Vardiya Çıkışı / Şarja Bırakıldı'
+      };
+      const condText = condition === 'hasarli' ? 'Hasarlı Teslim Alındı ⚠️' : 'Sağlam Teslim ✅';
+      const timeFormatted = new Date(now).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+
+      let waMsg = `🔴 *Yemeksepeti Market - Balçova Pano*\n`;
+      waMsg += `📱 *${term.name}* (Kod: ${term.shortCode} | SN: ${term.serial})\n`;
+      waMsg += `📌 *İşlem:* ${statusTextMap[newStatus]}\n`;
+      if (newStatus === 'sarjda' && dropoffLocation) {
+        waMsg += `📍 *Bırakılan Yer:* ${dropoffLocation}\n`;
+      }
+      waMsg += `🛡️ *Durum:* ${condText}\n`;
+      waMsg += `👤 *Personel:* ${appState.currentUser.name}\n`;
+      waMsg += `🕒 *Saat:* ${timeFormatted}`;
+      if (condition === 'hasarli' && damageNote) {
+        waMsg += `\n📝 *Not:* ${damageNote}`;
+      }
+
+      appState.lastWhatsAppMessage = waMsg;
+      appState.lastWhatsAppPhotoFile = newStatus === 'sarjda' ? appState.dropoffPhotoFile : null;
+
+      document.getElementById('wa-preview-box').textContent = waMsg;
+
+      const modalPhotoBox = document.getElementById('wa-modal-photo-box');
+      const modalPhotoImg = document.getElementById('wa-modal-photo-img');
+      const waBtnLabel = document.getElementById('wa-direct-btn-label');
+
+      if (newStatus === 'sarjda' && dropoffPhoto) {
+        modalPhotoBox.classList.remove('hidden');
+        modalPhotoImg.src = dropoffPhoto;
+        waBtnLabel.textContent = 'Fotoğraf + Bildirimi WhatsApp Grubuna At';
+      } else {
+        modalPhotoBox.classList.add('hidden');
+        modalPhotoImg.src = '';
+        waBtnLabel.textContent = 'WhatsApp Grubuna Gönder';
+      }
+
+      const waModal = document.getElementById('whatsapp-modal');
+      waModal.classList.remove('hidden');
+      waModal.classList.add('flex');
+
+      // Doğrudan WhatsApp paylaşımını tetikle
+      shareCurrentResultToWhatsApp();
+    }
+
+    async function shareCurrentResultToWhatsApp() {
+      const msg = appState.lastWhatsAppMessage;
+      const photoFile = appState.lastWhatsAppPhotoFile;
+      if (!msg) return;
+
+      // Yedek olarak metni her zaman panoya kopyala (Android WhatsApp bazen dosya paylaşımında metni yapıştırmayı unutabiliyor)
+      copyWhatsAppText(true);
+
+      // Eğer Vardiya Çıkışı fotoğrafı varsa ve tarayıcı Web Share API (dosya paylaşımı) destekliyorsa
+      if (photoFile && navigator.canShare && navigator.canShare({ files: [photoFile] })) {
+        try {
+          await navigator.share({
+            files: [photoFile],
+            text: msg,
+            title: 'Balçova Pano - Vardiya Çıkışı Bildirimi'
+          });
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+
+      // Masaüstü veya dosya paylaşımı desteklenmeyen tarayıcılarda fotoğrafı indir + WhatsApp Web/App aç
+      if (photoFile) {
+        const dlUrl = URL.createObjectURL(photoFile);
+        const a = document.createElement('a');
+        a.href = dlUrl;
+        a.download = photoFile.name || 'zebra-teslim.jpg';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(dlUrl);
+        showToast('Fotoğraf indirildi; WhatsApp açılıyor, galeri/indirilenlerden ekleyebilirsiniz.', 'info');
+      }
+
+      const waUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`;
+      window.open(waUrl, '_blank');
+    }
+
+    function closeWhatsAppModal() {
+      const waModal = document.getElementById('whatsapp-modal');
+      waModal.classList.add('hidden');
+      waModal.classList.remove('flex');
+    }
+
+    function copyWhatsAppText(silent = false) {
+      if (!appState.lastWhatsAppMessage) return;
+      const ta = document.createElement('textarea');
+      ta.value = appState.lastWhatsAppMessage;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        if (!silent) {
+          showToast('Mesaj panoya kopyalandı!', 'success');
+        }
+      } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    // Tam Boy Fotoğraf İnceleme (Lightbox)
+    function openPhotoLightbox(photoUrl, title, subtitle) {
+      if (!photoUrl) return;
+      document.getElementById('lightbox-img').src = photoUrl;
+      document.getElementById('lightbox-title').textContent = title || 'Teslim Fotoğrafı';
+      document.getElementById('lightbox-subtitle').textContent = subtitle || '';
+      const modal = document.getElementById('photo-lightbox-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closePhotoLightbox() {
+      const modal = document.getElementById('photo-lightbox-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
       const term = appState.terminals[appState.selectedTerminalId];
       if (!term) {
         showToast('Lütfen bir Zebra terminali seçin.', 'error');
@@ -1715,6 +2129,12 @@
                 <span class="text-zinc-500">Personel:</span>
                 <span class="font-extrabold text-zinc-900">${t.holderName ? escapeHtml(t.holderName) : 'Şarj İstasyonunda'}</span>
               </div>
+              ${t.status === 'sarjda' && t.dropoffLocation ? `
+                <div class="flex items-center justify-between">
+                  <span class="text-zinc-500">Bırakılan Yer:</span>
+                  <span class="font-extrabold text-blue-700">📍 ${escapeHtml(t.dropoffLocation)}</span>
+                </div>
+              ` : ''}
               <div class="flex items-center justify-between">
                 <span class="text-zinc-500">Geçen Süre:</span>
                 <span class="font-extrabold text-zinc-700 tabular-nums" data-elapsed-ts="${t.updatedAt}">
@@ -1722,6 +2142,18 @@
                 </span>
               </div>
             </div>
+
+            ${t.status === 'sarjda' && t.dropoffPhoto ? `
+              <div
+                onclick="event.stopPropagation(); openPhotoLightbox('${t.dropoffPhoto}', '${escapeAttr(t.name)} • Bırakılan Yer', '${escapeAttr((t.dropoffLocation || 'Şarj Standı') + ' - ' + (t.holderName || ''))}')"
+                class="relative rounded-xl overflow-hidden border border-blue-200 bg-zinc-900 group"
+              >
+                <img src="${t.dropoffPhoto}" alt="Bırakılan yer" class="w-full h-24 object-cover opacity-95 group-hover:opacity-100 transition" />
+                <span class="absolute bottom-1.5 right-1.5 text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-black/75 text-white">
+                  🔍 Fotoğrafı Büyüt
+                </span>
+              </div>
+            ` : ''}
 
             ${isDamaged ? `
               <div class="bg-rose-50 border border-rose-200 rounded-xl p-2.5 text-xs text-rose-800 flex items-start gap-2">
@@ -1860,13 +2292,25 @@
                 ${escapeHtml(l.terminalName)} <span class="font-mono text-zinc-400">(${escapeHtml(l.shortCode)})</span> • ${escapeHtml(l.userName)}
               </div>
               <div class="text-zinc-500">
-                ${st.emoji} <strong>${st.label}</strong> •
+                ${st.emoji} <strong>${st.label}</strong>
+                ${l.dropoffLocation ? ` • <span class="text-blue-700 font-bold">📍 ${escapeHtml(l.dropoffLocation)}</span>` : ''} •
                 ${l.condition === 'hasarli'
                   ? `<span class="text-rose-600 font-bold">⚠️ Hasarlı (${escapeHtml(l.damageNote || '-')})</span>`
                   : `<span class="text-emerald-600 font-semibold">✅ Sağlam</span>`}
               </div>
             </div>
-            <span class="text-[11px] font-semibold text-zinc-400 whitespace-nowrap tabular-nums">${timeStr}</span>
+            <div class="flex items-center gap-2 shrink-0">
+              ${l.dropoffPhoto ? `
+                <button
+                  type="button"
+                  onclick="openPhotoLightbox('${l.dropoffPhoto}', '${escapeAttr(l.terminalName)} • Vardiya Çıkışı', '${escapeAttr((l.dropoffLocation || '') + ' - ' + l.userName + ' (' + timeStr + ')')}')"
+                  class="px-2 py-1 rounded-lg bg-blue-50 text-blue-700 border border-blue-200 font-extrabold text-[11px] cursor-pointer"
+                >
+                  📸 Foto
+                </button>
+              ` : ''}
+              <span class="text-[11px] font-semibold text-zinc-400 whitespace-nowrap tabular-nums">${timeStr}</span>
+            </div>
           </div>
         `;
       }).join('');
